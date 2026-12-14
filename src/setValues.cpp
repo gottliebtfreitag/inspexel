@@ -43,7 +43,7 @@ void runSetAngle() {
 	} else if (modelPtr->layout == dynamixel::LayoutType::Pro) {
 		usb2dyn.write<dynamixel::pro::Register::GOAL_POSITION, 4>(g_id, {int32_t(angle)});
 	} else if (modelPtr->layout == dynamixel::LayoutType::XL320) {
-		usb2dyn.write<dynamixel::xl320::Register::GOAL_POSITION, 4>(g_id, {int16_t(angle)});
+		usb2dyn.write<dynamixel::xl320::Register::GOAL_POSITION, 2>(g_id, {int16_t(angle)});
 	}
 }
 
